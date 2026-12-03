@@ -12,10 +12,22 @@ from sklearn.metrics import (
     confusion_matrix,
 )
 
+ROOT_DIR = Path(__file__).resolve().parent
+
 
 def evaluate(scored_path: str | Path, labels_path: str | Path) -> None:
     scored_path = Path(scored_path)
     labels_path = Path(labels_path)
+    if not scored_path.is_absolute():
+        scored_path = ROOT_DIR / scored_path
+    if not labels_path.is_absolute():
+        labels_path = ROOT_DIR / labels_path
+    for path, instruction in (
+        (labels_path, "Run train_model.py successfully with labeled transactions first."),
+        (scored_path, "Run score.py successfully first."),
+    ):
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing input: {path}. {instruction}")
 
     scored = pd.read_csv(scored_path)
     labels = pd.read_csv(labels_path)

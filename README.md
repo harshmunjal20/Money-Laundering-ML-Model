@@ -46,6 +46,16 @@ Precision is low, but the top of the ranking is strong, the 20 highest-risk tran
 
 ## Running it
 
+Run commands from this project directory. Install dependencies into your Python
+environment before running the scripts (`python -m pip install -r requirements.txt`).
+If using a virtual environment, use its Python for every command.
+
+Training requires transactions with an `Is Laundering` column containing ground-truth
+labels. The sample produced by `generate_data.py` has no labels and can only be
+scored with an existing model. Do not create evaluation labels from predictions.
+`outputs/labels.csv` is created only after training succeeds; run scoring and
+evaluation only after the preceding command succeeds.
+
 ```bash
 python train_model.py --alert-budget 0.01  # trains + exports model_bundle/ and outputs/labels.csv
 python score.py # scores transactions, writes outputs/scored_transactions.csv

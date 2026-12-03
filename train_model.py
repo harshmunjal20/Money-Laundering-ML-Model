@@ -136,6 +136,12 @@ def main(alert_budget: float, trans_path: str | Path, accounts_path: str | Path)
     if not accounts_path.is_absolute():
         accounts_path = ROOT_DIR / accounts_path
 
+    if TARGET_COL not in pd.read_csv(trans_path, nrows=0).columns:
+        raise ValueError(
+            f"Training data must contain the '{TARGET_COL}' column with real labels. "
+            "The sample from generate_data.py is unlabeled and supports scoring only. "
+            "Use labeled IBM AML transactions to train and export held-out labels."
+        )
     feats = build_feature_table(trans_path, accounts_path)
     PLOTS_DIR.mkdir(parents=True, exist_ok=True)
     feats = restrict_to_clean_regime(feats)
